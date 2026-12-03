@@ -1,0 +1,49 @@
+{
+  "utc": "2026-11-10T08:05:17.367574+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "packages": {
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "pyspark": "3.5.7",
+    "streamlit": "1.50.0",
+    "psutil": "7.1.0",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8"
+  },
+  "raw_sha256": "373339b71a8935d69e9af0abf26a70744632119862eeb3919efb389a7b749c60",
+  "logical_cpus": 9,
+  "physical_cpus": 9,
+  "available_cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cgroup_cpu_max": null,
+  "cgroup_memory_max_bytes": null,
+  "total_ram_gib": 9.733646392822266,
+  "sizes": [
+    8760,
+    100000,
+    1000000
+  ],
+  "repeats": 3,
+  "spark": "local[2], 1 GiB driver heap, 2 shuffle partitions",
+  "memory_metric": "maximum sampled sum of parent+descendant RSS; includes JVM, may double-count shared pages",
+  "sampling_s": 0.025,
+  "cache_policy": "OS cache not flushed; engine order alternates; processes and Spark sessions are fresh each run",
+  "workload": "read identical typed CSV, filter valid numeric rows, group by hour, count/sum/mean, collect 24 rows",
+  "scope": "single-host local Spark ETL. Replication adds volume, not independent statistical information.",
+  "java_version": [
+    "openjdk version \"17.0.21.0.3\" 2026-10-24 LTS",
+    "OpenJDK Runtime Environment Zulu17.70+113-CA (build 17.0.21.0.3+1-LTS)",
+    "OpenJDK 64-Bit Server VM Zulu17.70+113-CA (build 17.0.21.0.3+1-LTS, mixed mode, sharing)"
+  ]
+}

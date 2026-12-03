@@ -1,0 +1,17 @@
+{
+  "finished_at_utc": "2026-12-03T14:09:18.400334+00:00",
+  "source_sha256": "373339b71a8935d69e9af0abf26a70744632119862eeb3919efb389a7b749c60",
+  "retrained_models": true,
+  "measured_benchmark": true,
+  "benchmark_workers": 18,
+  "lab_sizes": [
+    8760,
+    100000,
+    1000000
+  ],
+  "selected_by_cv": "HistGradientBoosting",
+  "test_hours": 1464,
+  "tests_returncode": 0,
+  "elapsed_seconds": 262.13,
+  "scope": "One-host historical backtest. Replicated rows only for ETL load."
+}

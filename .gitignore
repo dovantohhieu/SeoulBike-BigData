@@ -12,8 +12,8 @@ models/
 results/
 figures/
 runs/
-docs/
-slides/
+docs/*
+slides/*
 spark-warehouse/
 metastore_db/
 derby.log
@@ -25,3 +25,5 @@ DEMO_OFFLINE.html
 *.docx
 *.pdf
 *.pptx
+
+!docs/DOI_CHIEU_YEU_CAU.md

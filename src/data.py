@@ -15,6 +15,8 @@ def validate_hourly(df, allow_last_target_missing=False):
         raise ValueError("Dữ liệu lịch sử đang rỗng.")
     if not isinstance(df.index, pd.DatetimeIndex) or df.index.hasnans:
         raise ValueError("Cột thời gian không hợp lệ.")
+    if not df.index.equals(df.index.floor("h")):
+        raise ValueError("Mỗi mốc phải bắt đầu đúng đầu giờ.")
     if df.index.duplicated().any():
         raise ValueError("Có giờ bị trùng. Cần xử lý trước khi tạo lag.")
     if len(df) > 1 and not (df.index.to_series().diff().iloc[1:] == pd.Timedelta(hours=1)).all():
@@ -97,7 +99,9 @@ def prepare():
                "feature_rows": len(data), "initial_hours_removed": len(df)-len(data),
                "first": str(df.index.min()), "last": str(df.index.max()),
                "missing_cells": int(df.isna().sum().sum()), "duplicate_hours": int(df.index.duplicated().sum()),
-               "missing_hours": 0, "zero_targets": int((df["count"] == 0).sum()),
+               "missing_hours": len(pd.date_range(df.index.min(), df.index.max(), freq="h").difference(df.index)),
+               "zero_humidity_hours": int(df["humidity"].eq(0).sum()),
+               "zero_humidity_dates": int(df.index[df["humidity"].eq(0)].normalize().nunique()), "zero_targets": int((df["count"] == 0).sum()),
                "closed_hours": int((df["functioning"] == "No").sum()),
                "zero_but_operating": int(((df["count"] == 0) & (df["functioning"] == "Yes")).sum()),
                "sha256": sha256(RAW)}

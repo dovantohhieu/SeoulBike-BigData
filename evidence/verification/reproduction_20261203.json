@@ -1,0 +1,26 @@
+{
+  "official_csv_equal_byte_for_byte": true,
+  "sha256": "373339b71a8935d69e9af0abf26a70744632119862eeb3919efb389a7b749c60",
+  "timestamps": 1464,
+  "methods": 7,
+  "individual_forecasts": 10248,
+  "max_abs_forecast_difference": 9.094947017729282e-13,
+  "spark_feature_matrix": [
+    8592,
+    21
+  ],
+  "feature_max_abs_difference": 0.0,
+  "sql_groups_each_size": 288,
+  "measured_benchmark_workers": 18,
+  "notebook_executed_code_cells_each_mode": 16,
+  "tests_passed": 17,
+  "sizes": [
+    8760,
+    100000,
+    1000000
+  ],
+  "editable_presentation_slides": 18,
+  "presentation_notes": 18,
+  "tables_verified_against_project": 8,
+  "chart_values_verified_against_project": 108
+}

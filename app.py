@@ -32,7 +32,7 @@ try:
     df,predictions,scores,cv,bench=read_assets()
     reg=metadata()
 except (FileNotFoundError,ValueError) as e:
-    st.error(f"Chưa đủ kết quả. Chạy python run_project.py --all trước. Chi tiết: {e}")
+    st.error(f"Chưa đủ kết quả. Chạy python scripts/bootstrap.py --all trong môi trường Spark đầy đủ. Chi tiết: {e}")
     st.stop()
 
 page=st.sidebar.radio("Nội dung",["Tổng quan dữ liệu","Xử lý Big Data trực tiếp","Thử dự báo","Đánh giá mô hình","Spark và hiệu năng","Hướng dẫn demo"])
@@ -142,6 +142,8 @@ elif page == "Thử dự báo":
     if history is not None and st.button("Tính dự báo",type="primary"):
         try:
             ts,value,x=forecast(history,get_model(name),name)
+            if ts < pd.Timestamp(reg["fit_end_exclusive"]):
+                st.warning("Giờ này thuộc giai đoạn mô hình đã học. Chỉ dùng để minh họa, không dùng để chấm dự báo.")
             st.success(f"{ts:%d/%m/%Y %H:%M} · Dự báo {value:,.1f} lượt thuê")
             a,b,c=st.columns(3)
             a.metric("Dự báo",f"{value:,.1f}")

@@ -1,6 +1,6 @@
 # Nguồn và giấy phép dữ liệu
 
-Seoul Bike Sharing Demand [Dataset]. (2020). UCI Machine Learning Repository.
+Easwaramoorthy, S. (2020). Seoul Bike Sharing Demand [Dataset]. UCI Machine Learning Repository.
 
 - Trang nguồn: https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand
 - DOI: https://doi.org/10.24432/C5F62R

@@ -1,0 +1,54 @@
+{
+  "horizon_hours": 1,
+  "mode": "rolling-origin with observed history, fixed model in each fold",
+  "folds": [
+    [
+      "2018-06-01",
+      "2018-07-01"
+    ],
+    [
+      "2018-07-01",
+      "2018-08-01"
+    ],
+    [
+      "2018-08-01",
+      "2018-09-01"
+    ]
+  ],
+  "test_start": "2018-10-01",
+  "test_end": "2018-11-30 23:00:00",
+  "selection_metric": "mean unweighted fold MAE",
+  "random_seed": 42,
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_24",
+    "lag_48",
+    "lag_168",
+    "mean_6",
+    "mean_24",
+    "mean_168",
+    "temperature_lag1",
+    "humidity_lag1",
+    "wind_lag1",
+    "rain_lag1",
+    "snow_lag1",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "weekend"
+  ],
+  "hyperparameter_search": false,
+  "development_disclosure": "An earlier feasibility pilot inspected an overlapping final period. This is a reproducible historical backtest, not an untouched external test or prospective validation.",
+  "candidates": {
+    "Ridge": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=10))])",
+    "RandomForest": "RandomForestRegressor(min_samples_leaf=3, n_estimators=120, n_jobs=2,\n                      random_state=42)",
+    "HistGradientBoosting": "HistGradientBoostingRegressor(early_stopping=False, learning_rate=0.06,\n                              max_iter=150, max_leaf_nodes=15,\n                              min_samples_leaf=30, random_state=42)"
+  },
+  "spark_candidate": "RandomForestRegressor(numTrees=60,maxDepth=8,minInstancesPerNode=3,seed=42)",
+  "feature_decimal_places": 10
+}

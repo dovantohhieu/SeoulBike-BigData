@@ -2,7 +2,21 @@
 
 Đề tài 4, học phần Xử lý dữ liệu lớn. Mã nguồn thực hiện thu thập, EDA, làm sạch, tạo đặc trưng, mô hình hóa, đánh giá và demo bằng notebook. Spark tham gia vào kiểm tra dữ liệu, Window, Parquet phân vùng theo tháng, Spark SQL và ML Pipeline.
 
-Báo cáo Word/PDF 16 trang theo bảy phần, 18 slide, notebook có đầu ra và tài liệu học cho bốn người được bàn giao trong gói ZIP riêng. Kho này chứa mã nguồn dạng văn bản. Dữ liệu, mô hình và kết quả được tái tạo tại máy khi chạy.
+[Đối chiếu yêu cầu của thầy](docs/DOI_CHIEU_YEU_CAU.md) · [Bảng kết quả gốc của nhóm](evidence/).
+
+Báo cáo 16 trang và PowerPoint 18 slide nằm trong gói bàn giao của nhóm.
+
+## Câu hỏi và bằng chứng
+
+Khi đã chốt lượt thuê và thời tiết đến 07:00, hệ thống có thể dự báo bao nhiêu lượt thuê trên toàn Seoul ở 08:00? Nhóm dùng **Seoul Bike Sharing Demand, UCI 560**. Tệp có 8.760 giờ quan sát, 14 cột và một dòng cho mỗi giờ. Đề cương cũng ghi UCI 275 (Capital Bikeshare, 2011–2012). Hai bộ thuộc hai hệ thống khác nhau.
+
+| Câu hỏi | Kết quả | Bằng chứng |
+|---|---|---|
+| Nhóm chọn mô hình thế nào? | HistGradientBoosting có MAE trung bình thấp nhất qua ba tháng kiểm chứng, 112,40 lượt/giờ. | `cv_summary.csv` |
+| Sai số trong tháng 10–11/2018 là bao nhiêu? | HGB đạt MAE 72,07, RMSE 118,34. Random Forest đạt MAE 67,27 trong cùng giai đoạn. | `test_metrics.csv` |
+| 08:00 ngày 01/10 dự báo ra sao? | Lúc 07:00 có 1.429 lượt. Mô hình dự báo 1.783,01, UCI ghi 2.101. | `predictions.csv` |
+| Khi nào khó dự báo hơn? | MAE của HGB là 100,80 ở 366 giờ cao điểm và 62,50 ở 1.098 giờ còn lại. | `selected_error_groups.csv` |
+| Quy mô nào dùng để thử tải? | 8.760, 100.000 và 1.000.000 hàng. Hai mức sau lặp hàng nguồn để đo thời gian và RSS trên một máy. | `benchmark_runs.csv` |
 
 ## Chạy demo chính
 

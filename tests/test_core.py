@@ -38,6 +38,9 @@ class ForecastContractTests(unittest.TestCase):
     def test_reject_missing_hour(self):
         with self.assertRaisesRegex(ValueError,"liên tục"):
             validate_hourly(self.df.drop(self.df.index[100]))
+        shifted = self.df.shift(freq="30min")
+        with self.assertRaisesRegex(ValueError, "đầu giờ"):
+            validate_hourly(shifted)
 
     def test_reject_duplicate_hour(self):
         with self.assertRaisesRegex(ValueError,"trùng"):

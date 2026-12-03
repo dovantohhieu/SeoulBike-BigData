@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "cells": 28,
+  "code_cells": 16,
+  "executed_code_cells": 16,
+  "errors": 0,
+  "elapsed_seconds": 268.7,
+  "training_requested": true,
+  "benchmark_requested": true,
+  "execution_method": "IPython in-process kernel in fresh Python process"
+}

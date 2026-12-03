@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "utc": "2026-11-10T08:07:56.230956+00:00",
+  "environment": {
+    "utc": "2026-11-10T08:07:56.253600+00:00",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "packages": {
+      "pandas": "2.2.3",
+      "numpy": "2.3.5",
+      "scikit-learn": "1.8.0",
+      "pyspark": "3.5.7",
+      "streamlit": "1.50.0",
+      "psutil": "7.1.0",
+      "joblib": "1.5.3",
+      "matplotlib": "3.10.8"
+    },
+    "raw_sha256": "373339b71a8935d69e9af0abf26a70744632119862eeb3919efb389a7b749c60"
+  },
+  "source_rows": 8760,
+  "processed_rows": 1000000,
+  "replicated": true,
+  "scope": "Spark local[2] ETL demo; repeated rows only for load, never used for training/testing",
+  "source_sha256": "373339b71a8935d69e9af0abf26a70744632119862eeb3919efb389a7b749c60",
+  "quality": {
+    "raw_rows": 8760,
+    "invalid_rows": 0,
+    "duplicate_hours": 0,
+    "missing_hours": 0,
+    "first": "2017-12-01 00:00:00",
+    "last": "2018-11-30 23:00:00"
+  },
+  "range_partitions": 2,
+  "month_partitions": 12,
+  "parquet_files": 24,
+  "parquet_bytes": 5109280,
+  "partition_months": [
+    "2017-12",
+    "2018-01",
+    "2018-02",
+    "2018-03",
+    "2018-04",
+    "2018-05",
+    "2018-06",
+    "2018-07",
+    "2018-08",
+    "2018-09",
+    "2018-10",
+    "2018-11"
+  ],
+  "query_month": "2018-10",
+  "query_rows": 84816,
+  "query_partition_files": 2,
+  "partition_filter_in_plan": true,
+  "aggregate_groups": 288,
+  "aggregates_match_pandas": true,
+  "collected_preview_rows": 10,
+  "timing_s": {
+    "startup_and_quality": 8.610096078999959,
+    "write_parquet": 3.031369682000104,
+    "sql_collect": 0.8642866719999347,
+    "total": 14.494054531000074
+  },
+  "timing_scope": "One demonstration run, includes checks and IO; distinct from the 3-repeat engine benchmark",
+  "parquet_path": "data/lab/rows_1000000/silver.parquet",
+  "schema": "struct<source_row_id:bigint,row_id:bigint,timestamp:timestamp,hour:double,count:double,temperature:double,humidity:double,wind:double,rain:double,snow:double,functioning:string,copy_id:bigint,observation_month:string>",
+  "sql": "SELECT observation_month, CAST(hour AS INT) AS hour,\n            COUNT(*) AS rows, SUM(count) AS total, AVG(temperature) AS avg_temperature\n            FROM bike_demo_silver GROUP BY observation_month, hour\n            ORDER BY observation_month, hour",
+  "preview": [
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    },
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    },
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    },
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    },
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    },
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    },
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    },
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    },
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    },
+    {
+      "timestamp": "2018-10-01 00:00:00",
+      "hour": 0.0,
+      "count": 680.0
+    }
+  ]
+}

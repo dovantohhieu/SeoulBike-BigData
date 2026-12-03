@@ -1,5 +1,6 @@
 """Một tiến trình riêng cho mỗi lượt đo. Khởi động Spark nằm ngoài etl_s nhưng trong wall_s."""
 import argparse
+import os
 import time
 from pathlib import Path
 from .common import save_json
@@ -39,5 +40,12 @@ if __name__ == "__main__":
     p.add_argument("--engine", choices=["pandas","spark"], required=True)
     p.add_argument("--input", required=True)
     p.add_argument("--output", required=True)
+    p.add_argument("--monitor-pid-file", type=Path)
     a = p.parse_args()
+    if a.monitor_pid_file:
+        proc_self = Path("/proc/self")
+        pid = int(os.readlink(proc_self)) if proc_self.is_symlink() else os.getpid()
+        temp = a.monitor_pid_file.with_suffix(".tmp")
+        temp.write_text(str(pid))
+        temp.replace(a.monitor_pid_file)
     run(a.engine, a.input, a.output)

@@ -1,0 +1,18 @@
+{
+  "raw_rows": 8760,
+  "raw_columns": 14,
+  "feature_count": 21,
+  "feature_rows": 8592,
+  "initial_hours_removed": 168,
+  "first": "2017-12-01 00:00:00",
+  "last": "2018-11-30 23:00:00",
+  "missing_cells": 0,
+  "duplicate_hours": 0,
+  "missing_hours": 0,
+  "zero_humidity_hours": 17,
+  "zero_humidity_dates": 5,
+  "zero_targets": 295,
+  "closed_hours": 295,
+  "zero_but_operating": 0,
+  "sha256": "373339b71a8935d69e9af0abf26a70744632119862eeb3919efb389a7b749c60"
+}

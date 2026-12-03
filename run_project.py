@@ -29,7 +29,9 @@ def main():
     if args.all or args.benchmark:
         call("-m","src.benchmark")
     if args.all or args.lab:
-        call("-m","src.bigdata_lab","--rows",str(args.rows))
+        sizes = [8760, 100000, 1000000] if args.all else [args.rows]
+        for size in sizes:
+            call("-m","src.bigdata_lab","--rows",str(size))
     if args.all or args.analyze:
         call("-m","src.analyze")
     if args.demo:

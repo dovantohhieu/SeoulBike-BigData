@@ -1,0 +1,73 @@
+test_cv_is_before_holdout (test_core.ForecastContractTests.test_cv_is_before_holdout) ... ok
+test_feature_count (test_core.ForecastContractTests.test_feature_count) ... ok
+test_future_target_and_weather_cannot_change_feature (test_core.ForecastContractTests.test_future_target_and_weather_cannot_change_feature) ... ok
+test_metrics_keep_zero_in_mae_rmse (test_core.ForecastContractTests.test_metrics_keep_zero_in_mae_rmse) ... ok
+test_need_one_week_history (test_core.ForecastContractTests.test_need_one_week_history) ... ok
+test_next_features_matches_backtest (test_core.ForecastContractTests.test_next_features_matches_backtest) ... ok
+test_raw_grid_and_zero_semantics (test_core.ForecastContractTests.test_raw_grid_and_zero_semantics) ... ok
+test_reject_duplicate_hour (test_core.ForecastContractTests.test_reject_duplicate_hour) ... ok
+test_reject_empty_and_invalid_unused_raw_column (test_core.ForecastContractTests.test_reject_empty_and_invalid_unused_raw_column) ... ok
+test_reject_missing_hour (test_core.ForecastContractTests.test_reject_missing_hour) ... ok
+test_rolling_excludes_current_hour (test_core.ForecastContractTests.test_rolling_excludes_current_hour) ... ok
+test_dashboard_pages_and_forecast (test_delivery.SavedModelTests.test_dashboard_pages_and_forecast) ... 2026-12-03 14:08:26.680 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_dashboard_runs_real_spark_etl_button (test_delivery.SavedModelTests.test_dashboard_runs_real_spark_etl_button) ... 2026-12-03 14:08:30.245 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_metric_csv_recomputes_from_predictions (test_delivery.SavedModelTests.test_metric_csv_recomputes_from_predictions) ... ok
+test_replay_saved_model_matches_exported_predictions (test_delivery.SavedModelTests.test_replay_saved_model_matches_exported_predictions) ... ok
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/03 14:08:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/03 14:08:53 WARN MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: 8d:7b:5b:da:2d:55:0c:87
+test_spark_features_equal_pandas_and_reload_model (test_spark_contract.SparkDataTests.test_spark_features_equal_pandas_and_reload_model) ...
+[Stage 0:>                                                          (0 + 1) / 1]
+
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=7, family=2, type=1, proto=6, laddr=('127.0.0.1', 33316), raddr=('127.0.0.1', 46623)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+[Stage 8:>                                                          (0 + 1) / 1]
+
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=7, family=2, type=1, proto=6, laddr=('127.0.0.1', 52894), raddr=('127.0.0.1', 43201)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/8d06fbe59c32/work/audit/deps/pyspark/sql/pandas/types.py:563: DeprecationWarning: is_datetime64tz_dtype is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.DatetimeTZDtype)` instead.
+  if not is_datetime64tz_dtype(pser.dtype):
+/workspace/scratch/8d06fbe59c32/work/audit/deps/pyspark/sql/pandas/types.py:379: DeprecationWarning: is_datetime64tz_dtype is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.DatetimeTZDtype)` instead.
+  if is_datetime64tz_dtype(s.dtype):
+
+[Stage 9:>                                                          (0 + 1) / 1]
+
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 44890), raddr=('127.0.0.1', 33847)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/8d06fbe59c32/work/audit/deps/pyspark/sql/pandas/conversion.py:485: DeprecationWarning: is_datetime64tz_dtype is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.DatetimeTZDtype)` instead.
+  if should_localize and is_datetime64tz_dtype(s.dtype) and s.dt.tz is not None:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 46934), raddr=('127.0.0.1', 43413)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_spark_rejects_missing_duplicate_and_invalid_values (test_spark_contract.SparkDataTests.test_spark_rejects_missing_duplicate_and_invalid_values) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 51766), raddr=('127.0.0.1', 33225)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 58424), raddr=('127.0.0.1', 43305)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 35382), raddr=('127.0.0.1', 35229)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 60024), raddr=('127.0.0.1', 46171)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py:791: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 49532), raddr=('127.0.0.1', 43771)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 50.874s
+
+OK

@@ -36,6 +36,8 @@ def run():
                        ("closed",pred.functioning.eq("No")),("peak_07_09_17_19",pred.index.hour.isin([7,8,9,17,18,19]))]:
         sub=pred.loc[mask]
         groups.append({"group":label,**regression_metrics(sub["count"],sub[selected])})
+    off_peak = pred.loc[~pred.index.hour.isin([7,8,9,17,18,19])]
+    groups.append({"group": "off_peak", **regression_metrics(off_peak["count"], off_peak[selected])})
     pd.DataFrame(groups).to_csv(ROOT/"results/selected_error_groups.csv",index=False)
     err=pd.DataFrame({"hour":pred.index.hour,"abs_error":abs(pred["count"]-pred[selected])}).groupby("hour").abs_error.mean()
     err.to_csv(ROOT/"results/error_by_hour.csv")

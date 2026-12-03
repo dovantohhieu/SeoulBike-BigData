@@ -19,6 +19,13 @@ def main():
     parser.add_argument('--in-process',action='store_true',help='Dùng IPython kernel trong tiến trình mới khi môi trường chặn socket Jupyter')
     args=parser.parse_args()
     notebook=nbformat.read(ROOT/'notebooks/Demo_BigData.ipynb',as_version=4)
+    # Erase old outputs before running so a failure cannot leave stale successes.
+    for cell in notebook.cells:
+        if cell.cell_type == "code":
+            cell.execution_count = None
+            cell.outputs = []
+    receipt = args.output.with_suffix(".execution.json")
+    receipt.unlink(missing_ok=True)
     if args.skip_training:
         notebook.cells[1].source=notebook.cells[1].source.replace('RETRAIN_MODELS = True','RETRAIN_MODELS = False')
     if args.skip_benchmark:
@@ -66,6 +73,8 @@ def main():
         nbformat.write(notebook,args.output)
     code=[c for c in notebook.cells if c.cell_type=='code']
     errors=[o for c in code for o in c.get('outputs',[]) if o.output_type=='error']
+    if any(c.execution_count is None for c in code):
+        raise RuntimeError("Notebook còn ô code chưa chạy.")
     if errors:raise RuntimeError(f'Notebook còn {len(errors)} ô lỗi.')
     result={'status':'passed','cells':len(notebook.cells),'code_cells':len(code),
             'executed_code_cells':sum(c.execution_count is not None for c in code),
