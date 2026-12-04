@@ -18,7 +18,13 @@ Khi đã chốt lượt thuê và thời tiết đến 07:00, hệ thống có t
 | Khi nào khó dự báo hơn? | MAE của HGB là 100,80 ở 366 giờ cao điểm và 62,50 ở 1.098 giờ còn lại. | `selected_error_groups.csv` |
 | Quy mô nào dùng để thử tải? | 8.760, 100.000 và 1.000.000 hàng. Hai mức sau lặp hàng nguồn để đo thời gian và RSS trên một máy. | `benchmark_runs.csv` |
 
-## Chạy demo chính
+## Trình bày trên Google Colab
+
+[Mở notebook Seoul Bike trực tiếp trên Colab](https://colab.research.google.com/github/dovantohhieu/SeoulBike-BigData/blob/main/notebooks/Seoul_Bike_Colab.ipynb) · [Tra slide, ô và dòng mã](docs/BAN_DO_DEMO_4_NGUOI.md).
+
+Dùng phiên CPU, chọn Runtime → Run all và đi theo mục lục C00–C23. C00 tự lấy đúng mã nguồn và kiểm tra CSV UCI. C08 chạy Spark ETL ở ba quy mô. C13 cho đổi tháng và số hàng. C15 tách bảng số đo 03/12/2026 với tùy chọn đo mới 18 lượt. C17 mặc định huấn luyện lại bốn mô hình. C20 cho đổi giờ dự báo hoặc chọn tệp CSV lịch sử. C23 xuất ZIP kết quả. Phần trình bày thực hiện ngay trong notebook.
+
+## Chạy lại notebook gốc bằng Jupyter cục bộ
 
 Dùng Python 3.12 và Java 17, khuyến nghị RAM từ 8 GB. Với Windows, nên chạy Spark trong WSL2. Không cần GPU.
 
