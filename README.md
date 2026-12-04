@@ -4,7 +4,7 @@
 
 [Đối chiếu yêu cầu của thầy](docs/DOI_CHIEU_YEU_CAU.md) · [Bảng kết quả gốc của nhóm](evidence/).
 
-Báo cáo 16 trang và PowerPoint 18 slide nằm trong gói bàn giao của nhóm.
+Gói bàn giao của nhóm có báo cáo 16 trang, PowerPoint 18/24 slide và sổ tay Word dành cho bốn người. [Tra vị trí demo và dòng mã theo từng slide](docs/BAN_DO_DEMO_4_NGUOI.md).
 
 ## Câu hỏi và bằng chứng
 
