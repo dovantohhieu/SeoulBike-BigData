@@ -4,7 +4,7 @@
 
 [Đối chiếu yêu cầu của thầy](docs/DOI_CHIEU_YEU_CAU.md) · [Bảng kết quả gốc của nhóm](evidence/).
 
-Gói bàn giao của nhóm có báo cáo 16 trang, PowerPoint 18/24 slide và sổ tay Word dành cho bốn người. [Tra vị trí demo và dòng mã theo từng slide](docs/BAN_DO_DEMO_4_NGUOI.md).
+Gói bàn giao của nhóm có báo cáo 16 trang, PowerPoint 24 slide và sổ tay Word dành cho bốn người. [Tra vị trí demo và dòng mã theo từng slide](docs/BAN_DO_DEMO_4_NGUOI.md).
 
 ## Câu hỏi và bằng chứng
 
@@ -22,7 +22,7 @@ Khi đã chốt lượt thuê và thời tiết đến 07:00, hệ thống có t
 
 [Mở notebook Seoul Bike trực tiếp trên Colab](https://colab.research.google.com/github/dovantohhieu/SeoulBike-BigData/blob/main/notebooks/Seoul_Bike_Colab.ipynb) · [Tra slide, ô và dòng mã](docs/BAN_DO_DEMO_4_NGUOI.md).
 
-Dùng phiên CPU, chọn Runtime → Run all và đi theo mục lục C00–C23. C00 tự lấy đúng mã nguồn và kiểm tra CSV UCI. C08 chạy Spark ETL ở ba quy mô. C13 cho đổi tháng và số hàng. C15 tách bảng số đo 03/12/2026 với tùy chọn đo mới 18 lượt. C17 mặc định huấn luyện lại bốn mô hình. C20 cho đổi giờ dự báo hoặc chọn tệp CSV lịch sử. C23 xuất ZIP kết quả. Phần trình bày thực hiện ngay trong notebook.
+Dùng phiên CPU, chọn Runtime → Run all và đi theo mục lục C00–C23. Ô chuẩn bị có sẵn 21 tệp Python của phiên bản nhóm dùng, CSV UCI và các bảng đối chiếu. C00 kiểm tra SHA-256. [Tra mã nguồn theo tên tệp và số dòng](https://colab.research.google.com/github/dovantohhieu/SeoulBike-BigData/blob/main/notebooks/Seoul_Bike_Colab.ipynb#scrollTo=seoulSourceLookup). C08 chạy Spark ETL ở ba quy mô. C13 cho đổi tháng và số hàng. C15 tách bảng số đo 03/12/2026 với tùy chọn đo mới 18 lượt. C17 mặc định huấn luyện lại bốn mô hình. C20 cho đổi giờ dự báo hoặc chọn tệp CSV lịch sử. C23 xuất ZIP kết quả. Phần trình bày thực hiện ngay trong notebook.
 
 ## Chạy lại notebook gốc bằng Jupyter cục bộ
 
@@ -46,7 +46,7 @@ Notebook gồm 28 ô, trong đó 16 ô code. Nó huấn luyện lại sklearn/Sp
 
 Gói ZIP đầy đủ đã có CSV, mô hình và các bảng benchmark, nên hỗ trợ chế độ đặt hai cờ thành `False` để trình bày nhanh. Trong notebook, đổi `MONTH` rồi chạy lại ô truy vấn để Spark thực sự đọc/lọc Parquet và xuất plan của tháng được chọn. Có thể đổi `TARGET` để dự báo từ lịch sử trước giờ cần dự báo.
 
-## Chạy tự động và mở dashboard
+## Kiểm tra tự động trên máy cá nhân
 
 ```bash
 python scripts/execute_notebook.py --output runs/check/Demo_BigData.ipynb
@@ -54,14 +54,7 @@ python scripts/execute_notebook.py --output runs/check/Demo_BigData.ipynb
 
 Nếu môi trường kiểm tra chặn socket kernel Jupyter, dùng thêm `--in-process`. Tùy chọn này thực thi bằng IPython kernel trong một tiến trình Python mới, không thay thế việc thử giao diện Jupyter trên máy trình bày.
 
-Để tạo các tệp mô hình, bảng, hình và HTML trực tiếp ở thư mục dự án trước khi dùng dashboard:
-
-```bash
-python scripts/bootstrap.py --all
-python -m streamlit run app.py
-```
-
-Lệnh bootstrap huấn luyện lại và đo lại. Các số đo thời gian/bộ nhớ phụ thuộc máy, vì vậy giữ riêng với bảng benchmark trong báo cáo. CI **Verify Seoul Bike notebook** chạy notebook từ mã nguồn trên Python 3.12/Java 17. CI chỉ kiểm tra thực thi, không xuất bản mô hình hoặc tài liệu.
+CI **Verify Seoul Bike notebook** chạy notebook từ mã nguồn trên Python 3.12/Java 17. CI chỉ kiểm tra thực thi, không xuất bản mô hình hoặc tài liệu.
 
 ## Nguồn và phương pháp
 

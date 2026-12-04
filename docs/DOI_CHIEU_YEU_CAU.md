@@ -23,7 +23,7 @@ Ngày kiểm tra 03/12/2026. Đã đối chiếu đề cương của giảng vi�
 | Mô hình và đánh giá | 25% | Có ba mốc so sánh lấy giờ trước, cùng giờ hôm trước và cùng giờ tuần trước. Có Ridge, Random Forest, HistGradientBoosting và Spark Random Forest. Chọn mô hình qua ba tháng kiểm chứng, chấm MAE/RMSE/MAPE trên giai đoạn cuối. |
 | Yếu tố dữ liệu lớn | 20% | Spark Window, ML Pipeline, ghi Parquet phân vùng tháng và đọc qua Spark SQL. So pandas và Spark trên ba quy mô × hai công cụ × ba lần lặp. Thầy cho phép nhân dữ liệu khi bộ gốc nhỏ. Chỉ đo trên một máy. |
 | Trực quan, demo và ứng dụng | 10% | Có biểu đồ bằng số thực, notebook cho đổi tháng và giờ cần dự báo, dashboard và bản HTML ngoại tuyến. Số liệu có thể giúp dự kiến giờ đông khách ở mức toàn hệ thống. |
-| Báo cáo, mã nguồn, thuyết trình | 15% | Báo cáo PDF 16 trang, slide PowerPoint 18 trang theo bảy phần, notebook, README, kho mã và hướng dẫn cho bốn người. Cần điền thông tin hành chính trên bìa trước khi nộp. |
+| Báo cáo, mã nguồn, thuyết trình | 15% | Báo cáo PDF 16 trang, slide PowerPoint 24 trang theo bảy phần, notebook, README, kho mã và hướng dẫn cho bốn người. Cần điền thông tin hành chính trên bìa trước khi nộp. |
 
 Đây là tiêu chí và trọng số của giảng viên. Đề tài dự báo số lượt nên đánh giá bằng sai số hồi quy. Precision, Recall, F1 và ma trận nhầm lẫn trong mục phân loại chỉ phù hợp khi có nhãn lớp.
 
@@ -56,7 +56,7 @@ Cả ba quy mô ETL cho 288 nhóm tháng–giờ khớp pandas. Thí nghiệm th
 
 | Đợt đo | pandas ETL | Spark ETL | pandas RSS | Spark RSS |
 |---|---:|---:|---:|---:|
-| Số liệu nhóm ngày 10/11, dùng trong slide 14 | 0,431 giây | 4,423 giây | 279,9 MiB | 678,0 MiB |
+| Số liệu nhóm ngày 10/11, đợt đo đầu | 0,431 giây | 4,423 giây | 279,9 MiB | 678,0 MiB |
 | Chạy lại ngày 03/12 sau khi sửa bộ đo | 0,521 giây | 6,241 giây | 268,8 MiB | 681,4 MiB |
 
 Hai đợt cho cùng thứ tự trên máy được thử. Thời gian và RSS phụ thuộc máy, JVM, tải hệ thống và chu kỳ lấy mẫu. Spark chạy local[2]. Thí nghiệm hiện tại chưa cho biết điểm mà Spark sẽ nhanh hơn pandas trên cụm nhiều máy. Số đo từng lượt và môi trường ngày 03/12 được lưu trong thư mục verification cùng biên bản tái lập và kết quả kiểm thử.
@@ -65,4 +65,4 @@ Hai đợt cho cùng thứ tự trên máy được thử. Thời gian và RSS p
 
 - Điền trường, lớp, giảng viên, tên và mã sinh viên bốn thành viên trên bìa Word, rồi xuất lại PDF nếu thầy yêu cầu bìa cá nhân hóa.
 - Dùng PowerPoint và PDF trong thư mục slides của bản này. Link Canva cũ được ghi nhận là bản lưu trước lần rà soát.
-- Khi bảo vệ, có thể mở bảng predictions.csv ở 08:00 ngày 01/10/2018, chỉ ra số thực và dự báo, rồi chuyển sang slide 14 để giải thích vì sao một triệu hàng lặp chỉ dùng để đo hiệu năng.
+- Khi bảo vệ, có thể mở bảng predictions.csv ở 08:00 ngày 01/10/2018, chỉ ra số thực và dự báo, rồi chuyển sang slide 15–16 để giải thích vì sao một triệu hàng lặp chỉ dùng để đo hiệu năng.
